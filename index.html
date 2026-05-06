@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bubu ❤️ Dudu</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+.container {
+    text-align: center;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+#yes { background: #ff4d6d; color: white; }
+#no { background: #555; color: white; position: relative; }
+
+img {
+    width: 230px;
+    border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+  <source src="https://assets.mixkit.co/music/preview/mixkit-sweet-love-foreground-670.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <h1>Hey you 🥺💖</h1>
+    <p>I made something for you...</p>
+    <button onclick="nextPage()">Continue 👉</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container" id="page2" style="display:none;">
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+    <h1>Do you love me? 💕</h1>
+    <button id="yes" onclick="yesClicked()">Yes 😍</button>
+    <button id="no" onmouseover="moveNo()" onclick="noClicked()">No 😢</button>
+</div>
+
+<!-- PAGE 3 (NO) -->
+<div class="container" id="page3" style="display:none;">
+    <img src="https://media.giphy.com/media/l378giAZgxPw3eO52/giphy.gif">
+    <h2>Not good 😭💔</h2>
+    <p>Dudu is crying... try again 🥺</p>
+    <button onclick="goBack()">Try again 💔</button>
+</div>
+
+<!-- PAGE 4 (YES) -->
+<div class="container" id="page4" style="display:none;">
+    <img src="https://media.giphy.com/media/3oriO6qJiXajN0TyDu/giphy.gif">
+    <h1>I knew it 😍💖</h1>
+    <p>You love me so much 🥺❤️</p>
+    <p>You are my favorite person 💞</p>
+    <p>Forever mine 😘</p>
+</div>
+
+<script>
+let noClicks = 0;
+let musicStarted = false;
+
+function startMusic() {
+    if (!musicStarted) {
+        let music = document.getElementById("music");
+        music.volume = 0.5;
+        music.play().catch(()=>{});
+        musicStarted = true;
+    }
+}
+
+function nextPage() {
+    startMusic();
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+}
+
+function yesClicked() {
+    startMusic();
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("page4").style.display = "block";
+}
+
+function noClicked() {
+    startMusic();
+    noClicks++;
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("page3").style.display = "block";
+}
+
+function goBack() {
+    document.getElementById("page3").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+}
+
+function moveNo() {
+    if (noClicks >= 1) {
+        let btn = document.getElementById("no");
+        let x = Math.random() * (window.innerWidth - 120);
+        let y = Math.random() * (window.innerHeight - 80);
+
+        btn.style.position = "absolute";
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    }
+}
+</script>
+
+</body>
+</html>
